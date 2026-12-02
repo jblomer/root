@@ -31,7 +31,7 @@ public:
    } fCounters{};
 
 protected:
-   ROOT::DescriptorId_t AddColumn(ROOT::DescriptorId_t, const ROOT::Internal::RColumn &) final
+   ROOT::DescriptorId_t AddColumn(ROOT::Internal::RColumnDescriptorBuilder) final
    {
       return ROOT::kInvalidDescriptorId;
    }

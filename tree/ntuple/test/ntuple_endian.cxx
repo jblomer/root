@@ -20,6 +20,7 @@
 #include <memory>
 #include <vector>
 
+using ROOT::RColumnDescriptor;
 using ROOT::ENTupleColumnType;
 using ROOT::NTupleSize_t;
 using ROOT::RNTupleDescriptor;
@@ -38,10 +39,8 @@ protected:
    const RColumnElementBase &fElement;
    std::vector<ROOT::Internal::RSealedPage> fPages;
 
-   ROOT::DescriptorId_t AddColumn(ROOT::Internal::RColumnDescriptorBuilder) final
-   {
-      return ROOT::kInvalidDescriptorId;
-   }
+   RColumnDescriptorBuilder NewColumn() final { return RColumnDescriptorBuilder(); }
+   void CommitColumn(RColumnDescriptor) final {}
 
    const RNTupleDescriptor &GetDescriptor() const final
    {

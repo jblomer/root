@@ -21,6 +21,7 @@
 #include <vector>
 
 using ROOT::RColumnDescriptor;
+using ROOT::RFieldDescriptor;
 using ROOT::ENTupleColumnType;
 using ROOT::NTupleSize_t;
 using ROOT::RNTupleDescriptor;
@@ -28,6 +29,7 @@ using ROOT::RNTupleModel;
 using ROOT::Internal::RCluster;
 using ROOT::Internal::RColumnDescriptorBuilder;
 using ROOT::Internal::RColumnElementBase;
+using ROOT::Internal::RFieldDescriptorBuilder;
 using ROOT::Internal::RPage;
 using ROOT::Internal::RPageRef;
 using ROOT::Internal::RPageSink;
@@ -39,6 +41,8 @@ protected:
    const RColumnElementBase &fElement;
    std::vector<ROOT::Internal::RSealedPage> fPages;
 
+   RFieldDescriptorBuilder NewField() final { return RFieldDescriptorBuilder(); }
+   void CommitField(RFieldDescriptor) final {}
    RColumnDescriptorBuilder NewColumn() final { return RColumnDescriptorBuilder(); }
    void CommitColumn(RColumnDescriptor) final {}
 
